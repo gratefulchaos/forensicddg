@@ -73,19 +73,21 @@
         <div class="fields">
           <div><label class="f">Type of matter</label><select name="inquiry-type"><option value="">Select…</option><option>Wills, trusts &amp; probate</option><option>Financial elder abuse</option><option>Family law</option><option>Business or real estate</option><option>Civil litigation</option><option>Criminal matter</option><option>Employment</option><option>Corporate investigation</option><option>Other</option></select></div>
           <div><label class="f">Deadline <span class="opt">— optional</span></label><input type="text" name="deadline" placeholder="e.g. expert disclosure 15 Jan"></div>
-          <div class="full"><label class="f">What would you like to know?</label><textarea required name="details" placeholder="Describe the documents and the question at issue. For example: “Was this agreement really signed in 2019?”"></textarea></div>
+        </div>
+        <label class="f" style="margin-top:1rem">Is an attorney involved?</label>
+        <div class="seg">
+          <label><input required type="radio" name="attorney" value="is-attorney"><span>I’m an attorney or law office</span></label>
+          <label><input type="radio" name="attorney" value="has-attorney"><span>I have an attorney</span></label>
+          <label><input type="radio" name="attorney" value="investigator"><span>I’m a licensed investigator</span></label>
+          <label><input type="radio" name="attorney" value="no-attorney"><span>No attorney yet</span></label>
+        </div>
+        <div class="hint" id="atty-name" style="background:none;padding:0">
+          <label class="f">Attorney’s name and firm <span class="opt">— optional</span></label><input type="text" name="attorney-name" placeholder="Name, firm">
         </div>
       </div>
 
       <div class="inq-block">
         <div class="inq-step"><b>3</b>How to reach you</div>
-        <label class="f">I am…</label>
-        <div class="seg" style="margin-bottom:1rem">
-          <label><input type="radio" name="role" value="attorney"><span>An attorney or law office</span></label>
-          <label><input type="radio" name="role" value="investigator"><span>A licensed investigator</span></label>
-          <label><input type="radio" name="role" value="with-attorney"><span>Working with an attorney</span></label>
-          <label><input type="radio" name="role" value="other"><span>Other</span></label>
-        </div>
         <div class="fields">
           <div><label class="f">Name</label><input required type="text" name="name" placeholder="Full name"></div>
           <div><label class="f">Email</label><input required type="email" name="email" placeholder="you@example.com"></div>
@@ -153,11 +155,14 @@
       $$('input', seg).forEach(i => i.addEventListener('change', () => hint.classList.toggle('show', i.checked && i.value === hint.dataset.show)));
     });
 
+    // attorney name field
+    $$('input[name=attorney]', form).forEach(i => i.addEventListener('change', () => $('#atty-name').classList.toggle('show', i.checked && i.value === 'has-attorney')));
+
     // mock submit
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!kind()) { form.elements['doc-kind'][0].closest('.inq-block').scrollIntoView({ behavior: 'smooth', block: 'center' }); form.elements['doc-kind'][0].reportValidity(); return; }
-      const blank = ['details', 'name', 'email'].map(n => form.elements[n]).find(f => !f.value.trim());
+      const blank = ['name', 'email'].map(n => form.elements[n]).find(f => !f.value.trim());
       if (blank) { blank.value = ''; blank.reportValidity(); return; }
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
