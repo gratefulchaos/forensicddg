@@ -159,3 +159,11 @@ section#faq,section#contact{min-height:calc(100vh - 300px)}
 .person .ph.photo{width:132px;height:132px;background:none;border:3px solid #fff;box-shadow:0 0 0 1px #e5e7eb,0 6px 18px -8px rgba(20,41,67,.35);overflow:hidden}
 .person .ph.photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:600px){.people.two{grid-template-columns:1fr}}
+
+.inq-card details.why-atty{margin:.9rem 0 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;font-size:.86rem;color:var(--f-muted)}
+.inq-card .why-atty summary{cursor:pointer;color:var(--f-link);font-weight:600;font-size:.86rem;list-style:none;display:inline;font-family:inherit}
+.inq-card .why-atty summary::after{content:' +';font-size:inherit;color:inherit;line-height:inherit}
+.inq-card .why-atty[open] summary::after{content:' −'}
+.inq-card .why-atty p{margin-top:.6rem;line-height:1.6;font-size:.86rem;color:var(--f-muted)}
+.notice{margin-top:1.4rem;padding:.85rem 1rem;border-radius:10px;border:1px solid rgba(199,155,58,.55);background:rgba(199,155,58,.14);color:var(--f-text);font-size:.86rem;line-height:1.55}
+.notice b{color:#e0b860}

@@ -81,9 +81,21 @@
           <label><input type="radio" name="attorney" value="investigator"><span>I’m a licensed investigator</span></label>
           <label><input type="radio" name="attorney" value="no-attorney"><span>No attorney yet</span></label>
         </div>
-        <div class="hint" id="atty-name" style="background:none;padding:0">
-          <label class="f">Attorney’s name and firm <span class="opt">— optional</span></label><input type="text" name="attorney-name" placeholder="Name, firm">
+        <div class="cond" id="atty-info">
+          <div class="cond-title">Your attorney or investigator</div>
+          <div class="fields">
+            <div class="full"><label class="f">Name and firm <span class="opt">— optional</span></label><input type="text" name="attorney-name" placeholder="Name, firm"></div>
+            <div><label class="f">Phone <span class="opt">— optional</span></label><input type="tel" name="attorney-phone" placeholder="(555) 555-5555"></div>
+            <div><label class="f">Email <span class="opt">— optional</span></label><input type="email" name="attorney-email" placeholder="attorney@firm.com"></div>
+          </div>
         </div>
+        <div class="hint" id="no-atty">With few exceptions, we work through an attorney or law firm. If an attorney has asked you to find a document examiner, send us your details and we’ll provide the information they’ll need.</div>
+        <details class="why-atty">
+          <summary>Why we work through attorneys</summary>
+          <p>With few exceptions, we work directly with the attorney or law firm rather than with the individual client. This protects privilege for the client and the case: once an examiner is listed as an expert, everything said to them can be discoverable, starting with the first call.</p>
+          <p>An attorney also knows which documents matter and can obtain or subpoena ones an individual can’t. And it keeps the examination objective. The examiner needs the question, not the whole story: for example, “Did our mother sign this deed of trust?” rather than “We know our brother forged it.”</p>
+        </details>
+
       </div>
 
       <div class="inq-block">
@@ -98,6 +110,7 @@
         <label class="agree"><input required type="checkbox" name="agree-terms"><span>I have read and agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</span></label>
       </div>
 
+      <div class="notice"><b>Very important:</b> please don’t send documents or details about your case until we’ve spoken. Anything shared with an examiner can become discoverable.</div>
       <div class="inq-submit"><button type="submit">Send Inquiry →</button><small>Free and confidential. We reply within 24 hours.</small></div>
     </form>
     <div class="thanks" id="thanks">
@@ -156,7 +169,11 @@
     });
 
     // attorney name field
-    $$('input[name=attorney]', form).forEach(i => i.addEventListener('change', () => $('#atty-name').classList.toggle('show', i.checked && i.value === 'has-attorney')));
+    $$('input[name=attorney]', form).forEach(i => i.addEventListener('change', () => {
+      if (!i.checked) return;
+      $('#atty-info').classList.toggle('show', i.value === 'has-attorney');
+      $('#no-atty').classList.toggle('show', i.value === 'no-attorney');
+    }));
 
     // mock submit
     form.addEventListener('submit', e => {
