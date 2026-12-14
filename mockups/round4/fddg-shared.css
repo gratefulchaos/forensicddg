@@ -169,3 +169,15 @@ section#faq,section#contact{min-height:calc(100vh - 300px)}
 .notice b{color:#e0b860}
 
 .person .ph.photo.ph-wait{background:repeating-linear-gradient(45deg,#eef1f5,#eef1f5 6px,#f7f8fa 6px,#f7f8fa 12px);display:grid;place-items:center;text-align:center;font-size:.72rem;line-height:1.3;color:#6b7280}
+
+/* --- accessibility (WCAG 2.2 AA) --- */
+/* visible keyboard focus on the custom radio/checkbox pills */
+.seg input:focus-visible + span,.chip input:focus-visible + span{outline:2px solid var(--f-accent);outline-offset:2px}
+.inq-card .why-atty summary:focus-visible{outline:2px solid var(--f-accent);outline-offset:2px}
+/* contrast */
+.person .ph.photo.ph-wait{color:#596170}
+.notice b{color:#ebcb80}
+/* reflow at 320 px: let the columns shrink and long addresses wrap */
+.inq-layout > *{min-width:0}
+.aside-list li > *{min-width:0}
+.aside-list a,.aside-list li{overflow-wrap:anywhere}
